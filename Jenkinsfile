@@ -25,5 +25,11 @@ pipeline {
                 echo 'Deploying Jenkins Project'
             }
         }
+       stage('Archive') {
+            steps {
+               sh 'echo "Jenkins Build Artifact" > build-output.txt'
+               archiveArtifacts artifacts: 'build-output.txt', fingerprint: true
+            }
+        }
     }
 }
